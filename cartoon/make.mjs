@@ -109,7 +109,18 @@ while (!(await evaluate('window.READY === true').catch(() => false))) {
   if (pageError || Date.now() - began > 60000) { console.error(pageError ? '=== the scene file has an error (above) ===' : '=== the scene did not get ready in 60 s ==='); await stop(1); }
 }
 const fps = await evaluate('window.FPS || 30'), frames = await evaluate('window.FRAMES || 1');
-const grab = async f => Buffer.from((await evaluate(`renderFrame(${f}).then(() => window.FRAME.toDataURL('image/png'))`)).split(',')[1], 'base64');
+const shot = f => evaluate(`renderFrame(${f}).then(() => window.FRAME.toDataURL('image/png'))`);
+// a frame that comes out (almost) black is a lost/unready GL frame on slow runners: draw it again, never keep it
+const brightness = () => evaluate(`(() => { const c = document.createElement('canvas'); c.width = 48; c.height = 85; const g = c.getContext('2d'); g.drawImage(window.FRAME, 0, 0, 48, 85); const d = g.getImageData(0, 0, 48, 85).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i] + d[i + 1] + d[i + 2]; return s / (d.length / 4) / 3; })()`);
+const grab = async f => {
+  let url = await shot(f);
+  for (let tries = 1; tries <= 8 && (await brightness()) < 2; tries++) {
+    console.error(`  frame ${f} came out black, drawing again (${tries})`);
+    await new Promise(r => setTimeout(r, 400 * tries)); url = await shot(f);
+  }
+  if ((await brightness()) < 2) { console.error(`=== frame ${f} stays black ===`); await stop(1); }
+  return Buffer.from(url.split(',')[1], 'base64');
+};
 await mkdir(path.dirname(outFile), {recursive: true});
 if (handoff) {
   const pick = rest.includes('--at') ? atArg.split(',').map(t => Math.min(frames - 1, Math.round(Number(t) * fps))) : [...Array(frames).keys()];
