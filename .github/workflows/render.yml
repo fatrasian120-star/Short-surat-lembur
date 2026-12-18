@@ -44,7 +44,12 @@ jobs:
           (cd web && npm ci || npm install)
           echo "CHROME=$(command -v google-chrome || command -v chromium-browser || command -v chromium)" >> "$GITHUB_ENV"
       - name: Render chunk ${{ matrix.idx }} (frames ${{ matrix.start }}-${{ matrix.end }})
-        run: node cartoon/make.mjs scene/scene.js out/chunk-${{ matrix.idx }}.mp4 --range ${{ matrix.start }},${{ matrix.end }}
+        run: |
+          for try in 1 2 3 4; do
+            node cartoon/make.mjs scene/scene.js out/chunk-${{ matrix.idx }}.mp4 --range ${{ matrix.start }},${{ matrix.end }} && exit 0
+            echo "attempt $try failed, retrying"; sleep 5
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ matrix.idx }}
