@@ -114,6 +114,7 @@ const shot = f => evaluate(`renderFrame(${f}).then(() => window.FRAME.toDataURL(
 const brightness = () => evaluate(`(() => { const c = document.createElement('canvas'); c.width = 48; c.height = 85; const g = c.getContext('2d'); g.drawImage(window.FRAME, 0, 0, 48, 85); const d = g.getImageData(0, 0, 48, 85).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i] + d[i + 1] + d[i + 2]; return s / (d.length / 4) / 3; })()`);
 const grab = async f => {
   let url = await shot(f);
+  if (process.env.LOGB) console.error(`  frame ${f} brightness ${(await brightness()).toFixed(1)}`);
   for (let tries = 1; tries <= 8 && (await brightness()) < 2; tries++) {
     console.error(`  frame ${f} came out black, drawing again (${tries})`);
     await new Promise(r => setTimeout(r, 400 * tries)); url = await shot(f);
