@@ -1,6 +1,8 @@
 name: Render Short (parallel)
 
 on:
+  push:
+    paths: ['RENDER']
   workflow_dispatch:
     inputs:
       chunks:
