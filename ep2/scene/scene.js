@@ -425,7 +425,7 @@ const CW = {
 // =====================================================================================
 const GONE = [0, 0, 40];
 const BZ = -60;                                   // the bedroom lives around z = -60
-const CUT1 = 23.6, CUT2 = 67.4;                   // place changes: bedroom -> office -> bedroom
+const CUT1 = 23.6, CUT3 = 32.2, CUT2 = 67.4;   // place changes: bedroom -> house front -> office -> bedroom                   // place changes: bedroom -> office -> bedroom
 // hide ep.1 props
 const ghostProps = () => { paperMesh.visible = false; folderG.visible = false; marker.visible = false; penG.visible = false; qMark.visible = false; };
 
@@ -474,7 +474,7 @@ function drawPhone(P, s) {
     g.fillStyle = 'rgba(255,255,255,0.55)'; g.beginPath(); g.roundRect(w / 2 - 50, h - 22, 100, 6, 3); g.fill();
   } else {                                           // chat view
     g.fillStyle = '#e8e1d2'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#1f7a4d'; g.fillRect(0, 0, w, 74); g.fillStyle = '#d9ead6'; g.beginPath(); g.arc(34, 44, 19, 0, 7); g.fill(); g.fillStyle = '#1f7a4d'; font(18, 900); g.textAlign = 'center'; g.fillText('PB', 34, 45);
+    g.fillStyle = '#1f7a4d'; g.fillRect(0, 0, w, 74); if (s.clock) { g.fillStyle = '#fff'; font(15, 900); g.textAlign = 'right'; g.fillText(s.clock, w - 14, 14); g.textAlign = 'left'; } g.fillStyle = '#d9ead6'; g.beginPath(); g.arc(34, 44, 19, 0, 7); g.fill(); g.fillStyle = '#1f7a4d'; font(18, 900); g.textAlign = 'center'; g.fillText('PB', 34, 45);
     g.textAlign = 'left'; g.fillStyle = '#fff'; font(22, 900); g.fillText('Pak Bos', 64, 36); font(14, 600); g.fillStyle = '#cfe8d3'; g.fillText(s.status || 'online', 64, 58);
     g.fillStyle = 'rgba(0,0,0,0.35)'; font(13, 700); g.textAlign = 'center'; rr(w / 2 - 70, 86, 140, 24, 12, 'rgba(255,255,255,0.7)'); g.fillStyle = '#665'; g.fillText(s.day || 'Semalam, 23:04', w / 2, 98);
     let y = 124; g.textAlign = 'left';
@@ -518,7 +518,7 @@ function offPhoneState(T) {
   if (T < 26.0) return {mode: 'off'};
   const a = reveal('Selamat pagi, Pak.', T, 28.18, 28.98), b = T >= 29.46 ? ' ' + reveal('Pesan Bapak baru saya baca di jam kerja.', T, 29.46, 31.42) : '';
   const sent = T >= 31.55, typed = sent ? '' : (a + b).trim();
-  const st = {mode: 'chat', inc: BODY, day: 'Semalam, 23:04', status: 'online', typed};
+  const st = {mode: 'chat', inc: BODY, day: 'Semalam, 23:04', status: 'online', typed, clock: '08:00'};
   if (sent) { st.out = 'Selamat pagi, Pak. Pesan Bapak baru saya baca di jam kerja.'; st.ticks = T >= 33.0 ? 2 : 1; }
   if (T >= 34.0 && T < 36.6) { st.dots = Math.round((T - 34.0) * 6) / 6; st.status = 'sedang mengetik...'; }
   if (T >= 60) return {mode: 'off'};
@@ -593,13 +593,57 @@ const moonDust = L.dust(60, [-1.6, 0.4, BZ - 2.9], [1.8, 2.4, BZ + 1.6], '#b9ccf
 const bedBeam = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 3.0), new THREE.MeshBasicMaterial({map: tex(64, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(170,200,255,0.8)'); gr.addColorStop(1, 'rgba(170,200,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); const v = g.createLinearGradient(0, 0, w, 0); v.addColorStop(0, 'rgba(0,0,0,1)'); v.addColorStop(0.5, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,1)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = v; g.fillRect(0, 0, w, h); }), transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false}));
 bedBeam.layers.set(L.AIR); bedBeam.position.set(1.25, 1.35, BWZ); bedBeam.rotation.set(0, 0, 0.95); scene.add(bedBeam);
 
+
+// ---------- the house front: a third place, far away on +z ----------
+const HZ = 80, PY = 0.12;
+const stucco = paint({map: tex(512, 512, (g, w, h) => { g.fillStyle = '#f0e3c4'; g.fillRect(0, 0, w, h); brush(g, w, h, '#f8efd6', 200, 40, 0.25); brush(g, w, h, '#d9c9a4', 160, 30, 0.2); g.fillStyle = '#b9a37a'; g.fillRect(0, h * 0.88, w, h * 0.12); }, [3, 1]), roughness: 0.95});
+const roofMat = paint({map: tex(512, 256, (g, w, h) => { g.fillStyle = '#b5523a'; g.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) for (let c = 0; c < 17; c++) { g.fillStyle = ((r + c) % 2) ? '#c0614a' : '#a8452f'; g.fillRect(c * 32 + (r % 2) * 16 - 16, r * 32, 30, 30); } brush(g, w, h, '#8f3a28', 120, 10, 0.25); }, [3, 1]), roughness: 0.8});
+const tileMat = paint({map: tex(512, 512, (g, w, h) => { g.fillStyle = '#d9d2c3'; g.fillRect(0, 0, w, h); for (let i = 0; i <= 4; i++) { line(g, i * w / 4, 0, i * w / 4, h, 3, '#a69f90'); line(g, 0, i * h / 4, w, i * h / 4, 3, '#a69f90'); } brush(g, w, h, '#c5beaf', 160, 14, 0.25); }, [3, 2]), roughness: 0.6});
+const grassMat = paint({map: tex(512, 512, (g, w, h) => { g.fillStyle = '#6fa24c'; g.fillRect(0, 0, w, h); brush(g, w, h, '#85b85c', 300, 8, 0.35); brush(g, w, h, '#4f8038', 260, 8, 0.35); }, [4, 4]), roughness: 1});
+const roadMat = paint({map: tex(512, 256, (g, w, h) => { g.fillStyle = '#4a4d55'; g.fillRect(0, 0, w, h); brush(g, w, h, '#5b5f68', 200, 8, 0.3); brush(g, w, h, '#383a41', 160, 10, 0.3); g.fillStyle = '#e8e0b8'; for (let i = 0; i < 4; i++) g.fillRect(i * 130 + 10, h / 2 - 4, 70, 8); }, [3, 1]), roughness: 0.85});
+const woodDoor = paint({map: tex(256, 512, (g, w, h) => { g.fillStyle = '#7a4a2c'; g.fillRect(0, 0, w, h); for (let i = 0; i < 30; i++) { g.strokeStyle = `rgba(40,20,10,${0.1 + rnd() * 0.2})`; g.lineWidth = 1 + rnd() * 2; g.beginPath(); g.moveTo(0, rnd() * h); g.lineTo(w, rnd() * h); g.stroke(); } g.strokeStyle = 'rgba(30,15,8,0.6)'; g.lineWidth = 5; g.strokeRect(24, 24, w - 48, h * 0.4); g.strokeRect(24, h * 0.5, w - 48, h * 0.42); }), roughness: 0.6});
+add(new THREE.PlaneGeometry(16, 13), grassMat, [0, 0, HZ + 1.5], [-Math.PI / 2, 0, 0], false);
+add(new THREE.PlaneGeometry(18, 5), roadMat, [0, 0.004, HZ + 8.0], [-Math.PI / 2, 0, 0], false);
+box(18, 0.12, 1.1, tileMat, [0, 0.06, HZ + 5.0], 0.01);                                                    // pavement
+box(8.6, PY, 2.1, tileMat, [0, PY / 2, HZ - 2.0], 0.01); box(1.6, PY / 2, 0.5, tileMat, [0, PY / 4, HZ - 0.7], 0.01);
+box(1.3, 0.025, 4.4, tileMat, [0, 0.0125, HZ + 1.7], 0.005);
+box(8.8, 3.1, 0.25, stucco, [0, 1.55, HZ - 3.12], 0.01);                                                    // the facade
+box(9.4, 0.14, 2.7, roofMat, [0, 3.0, HZ - 1.9], 0.02, [0.07, 0, 0]); box(9.6, 0.5, 3.6, roofMat, [0, 3.45, HZ - 3.8], 0.02, [-0.3, 0, 0]);
+for (const x of [-3.7, 3.7]) { cyl(0.09, 0.09, 2.85, paint({color: '#efe6d0', roughness: 0.8}), [x, PY + 1.4, HZ - 1.05]); box(0.26, 0.1, 0.26, paint({color: '#cfc3a6'}), [x, PY + 0.05, HZ - 1.05], 0.01); }
+const doorPivot = group(-1.72, PY, HZ - 2.98);
+part(doorPivot, new THREE.BoxGeometry(1.0, 2.15, 0.07), woodDoor, [0.5, 1.075, 0]); part(doorPivot, new THREE.SphereGeometry(0.03, 12, 8), M.metal, [0.88, 1.0, 0.06]);
+box(1.2, 2.3, 0.12, paint({color: '#e9dcc0', roughness: 0.8}), [-1.2, PY + 1.15, HZ - 3.02], 0.01);
+add(new THREE.PlaneGeometry(1.0, 2.15), paint({color: '#2a2018', roughness: 1}), [-1.2, PY + 1.075, HZ - 2.93], [0, 0, 0], false);   // the dark hall behind the door
+add(new THREE.PlaneGeometry(0.9, 0.55), paint({map: tex(256, 160, (g, w, h) => { g.fillStyle = '#efe6d0'; g.fillRect(0, 0, w, h); g.strokeStyle = '#7a4a2c'; g.lineWidth = 8; g.strokeRect(6, 6, w - 12, h - 12); txt(g, 'No. 17', w / 2, h / 2 + 4, 66, '#2b3a55', 'center'); })}), [-3.0, 1.75, HZ - 2.985], [0, 0, 0], false);
+add(new THREE.PlaneGeometry(0.9, 0.6), paint({color: '#8a4b3a', roughness: 1}), [-1.2, PY + 0.006, HZ - 2.35], [-Math.PI / 2, 0, 0], false);       // doormat
+// window with grille, curtain
+box(1.5, 1.3, 0.1, paint({color: '#e9dcc0'}), [1.9, 1.7, HZ - 2.98], 0.01); add(new THREE.PlaneGeometry(1.3, 1.1), new THREE.MeshStandardMaterial({color: '#9fc9e6', metalness: 0.5, roughness: 0.12}), [1.9, 1.7, HZ - 2.92], [0, 0, 0], false);
+add(new THREE.PlaneGeometry(0.4, 1.1), paint({map: fabric('#e8b7c9'), roughness: 1}), [1.45, 1.7, HZ - 2.9], [0, 0, 0], false);
+for (let i = -2; i <= 2; i++) box(0.025, 1.12, 0.03, M.metal, [1.9 + i * 0.26, 1.7, HZ - 2.88], 0.004); box(1.3, 0.025, 0.03, M.metal, [1.9, 1.7, HZ - 2.88], 0.004);
+// pots, shoe rack, bike, fence, tree, neighbours
+for (const [x, z, s] of [[-3.3, HZ - 1.7, 1.1], [3.1, HZ - 1.8, 1.0], [0.9, HZ - 2.6, 0.8], [-2.55, HZ - 2.6, 0.9]]) { cyl(0.2 * s, 0.15 * s, 0.34 * s, M.plantPot, [x, PY + 0.17 * s, z]); for (let i = 0; i < 9; i++) { const a = i * 0.7, lf = add(new THREE.SphereGeometry(0.13 * s, 10, 8), M.leaf, [x + Math.cos(a) * 0.12 * s, PY + (0.45 + (i % 3) * 0.17) * s, z + Math.sin(a) * 0.12 * s], [0.5, a, 0.9]); lf.scale.set(0.35, 1.3, 0.12); } }
+box(0.9, 0.5, 0.3, M.dark, [-2.55, PY + 0.25, HZ - 2.2], 0.01); for (const [dx, c] of [[-0.2, '#c0392b'], [0.1, '#2f6db5'], [0.3, '#3a3d44']]) box(0.17, 0.07, 0.3, paint({color: c}), [-2.55 + dx, PY + 0.54, HZ - 2.2], 0.03);
+const bike = group(2.9, 0, HZ + 0.9, -0.5);
+for (const z of [-0.55, 0.55]) part(bike, new THREE.CylinderGeometry(0.28, 0.28, 0.1, 24), M.bezel, [0, 0.28, z], [0, 0, Math.PI / 2]);
+part(bike, rbox(0.26, 0.24, 0.95, 0.06), paint({color: '#c0392b', roughness: 0.4}), [0, 0.52, 0]); part(bike, rbox(0.24, 0.08, 0.5, 0.03), M.leather, [0, 0.68, -0.12]); part(bike, rbox(0.62, 0.04, 0.04, 0.01), M.metal, [0, 0.92, 0.5]);
+box(16, 0.9, 0.15, stucco, [-8.4, 0.45, HZ + 3.8], 0.01); box(16, 0.9, 0.15, stucco, [8.4, 0.45, HZ + 3.8], 0.01);
+for (const s of [-1, 1]) { const g = group(s * 0.95, 0, HZ + 3.8, s * -1.0); for (let i = 0; i < 6; i++) part(g, new THREE.BoxGeometry(0.03, 1.1, 0.03), M.metal, [-s * (0.1 + i * 0.15), 0.6, 0]); part(g, new THREE.BoxGeometry(0.95, 0.03, 0.03), M.metal, [-s * 0.45, 0.9, 0]); }
+cyl(0.14, 0.2, 2.2, paint({color: '#6b4a2e', roughness: 1}), [-4.8, 1.1, HZ + 1.2]); for (const [dx, dy, dz, r] of [[0, 2.6, 0, 1.1], [0.8, 2.3, 0.3, 0.8], [-0.7, 2.4, -0.2, 0.85]]) add(new THREE.SphereGeometry(r, 16, 12), paint({color: '#4a9a50', roughness: 1}), [-4.8 + dx, dy, HZ + 1.2 + dz]);
+box(7, 3.4, 0.3, stucco, [-10.7, 1.7, HZ - 3.2], 0.01); box(7, 0.4, 3.0, roofMat, [-10.7, 3.5, HZ - 3.8], 0.02, [-0.3, 0, 0]); box(7, 3.4, 0.3, paint({color: '#cfe0d4', roughness: 0.95}), [10.7, 1.7, HZ - 3.2], 0.01); box(7, 0.4, 3.0, roofMat, [10.7, 3.5, HZ - 3.8], 0.02, [-0.3, 0, 0]);
+const houseSky = new THREE.Mesh(new THREE.PlaneGeometry(70, 30), new THREE.MeshBasicMaterial({map: sky.day, toneMapped: false, fog: false})); houseSky.position.set(0, 10, HZ - 16); scene.add(houseSky);
+// the cat on the fence post: tail swishes
+const cat = group(-3.2, 0.9, HZ + 3.8, 0.3); part(cat, new THREE.SphereGeometry(0.13, 14, 10), paint({color: '#e39a4b', roughness: 1}), [0, 0.12, 0]); part(cat, new THREE.SphereGeometry(0.085, 12, 8), paint({color: '#e39a4b', roughness: 1}), [0.1, 0.27, 0.0]);
+for (const z of [-0.04, 0.04]) part(cat, new THREE.ConeGeometry(0.03, 0.06, 8), paint({color: '#c97a33'}), [0.1, 0.35, z]);
+const catTail = new THREE.Group(); catTail.position.set(-0.1, 0.1, 0); cat.add(catTail); part(catTail, new THREE.CylinderGeometry(0.02, 0.025, 0.28, 8), paint({color: '#e39a4b', roughness: 1}), [-0.12, 0.05, 0], [0, 0, 1.1]);
+const leaves = L.dust(40, [-5, 0.5, HZ - 1], [5, 3.2, HZ + 3], '#cfe89a', 0.03, 0.55);
+
 // ---------- office additions: the notice Pak Bos posts, steam of anger, bubbles in the water galon ----------
 const notice = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.36), new THREE.MeshStandardMaterial({map: tex(512, 368, (g, w, h) => { g.fillStyle = '#fff6c9'; g.fillRect(0, 0, w, h); brush(g, w, h, '#f1e6a8', 60, 40, 0.25); g.strokeStyle = '#c0392b'; g.lineWidth = 10; g.strokeRect(10, 10, w - 20, h - 20); txt(g, 'PENGUMUMAN', w / 2, 62, 62, '#c0392b', 'center'); txt(g, 'Jam kerja 08.00 - 18.00', w / 2, 146, 38, '#2b211c', 'center'); txt(g, 'Tidak ada chat bos', w / 2, 214, 46, '#2b211c', 'center'); txt(g, 'lewat jam 18.00', w / 2, 272, 46, '#2b211c', 'center'); txt(g, '- Pak Bos', w - 60, 330, 30, '#555', 'right'); }), roughness: 0.9}));
 notice.position.set(X0 + 0.06, 1.62, -3.75); notice.rotation.y = Math.PI / 2; notice.visible = false; scene.add(notice);
 const tape = box(0.02, 0.07, 0.12, paint({color: '#e8d9a8', roughness: 0.6}), [X0 + 0.07, 1.82, -3.75], 0.004); tape.visible = false;
 const angerSteam = L.dust(16, [-0.28, 0, -0.05], [0.28, 0.5, 0.05], '#ffe9e2', 0.09, 0.0);
 const bubbles = L.dust(14, [X0 + 0.32, 1.05, -3.45], [X0 + 0.48, 1.45, -3.35], '#ffffff', 0.025, 0.5);
-const offPh = offPhone.g; offPh.position.set(-0.25, 0.7475, -2.9); offPh.rotation.y = 0.4;
+const offPh = offPhone.g; offPh.visible = false;
 
 // ---------- who is where ----------
 const ARR = {e1: 0};
@@ -614,13 +658,21 @@ function dimasBed(T) {
   const breathe = Math.sin(T * 1.7) * 3 * (1 - sit);
   const phoneHeld = T >= 18.3 && T < 20.1, pk = ramp(T, 18.0, 18.7) * (1 - ramp(T, 19.88, 20.5));
   let reach;
-  if (T >= 17.6 && T < 20.8) { const toPhone = [PHN[0] - 0.02, PHN[1] + 0.03, PHN[2]], toFace = [0.36, 1.06, BZ - 2.1]; reach = mix(toPhone, toFace, pk); }
+  if (T >= 17.6 && T < 20.8) { const toPhone = [PHN[0] - 0.02, PHN[1] + 0.03, PHN[2]], toFace = [0.62, 0.66, BZ - 2.0]; reach = mix(toPhone, toFace, pk); }
   const pose = {...bedLook, face: awake > 0.5 ? 'tired' : 'tired', blink: awake < 0.5 || (T > 22.0) || ((T + 0.4) % 3.4) < 0.1, bob: 85 + breathe, lean: -3 * (1 - sit), tilt: lerp(12, 3, sit) + (awake < 0.5 ? 1.5 * Math.sin(T * 0.9) : 0), reach};
   return [[x, y, z], pose];
 }
+
+function dimasHouse(T) {
+  const exitT0 = 24.15, exitT1 = 26.0, door = ramp(T, 23.75, 24.2) * (1 - ramp(T, 25.2, 25.8));
+  if (T < exitT0) return [GONE, {}];
+  if (T < exitT1) { const w = at(T, exitT0, exitT1), [x, z] = route([[-1.2, HZ - 2.75], [-0.6, HZ - 1.6], [0.03, HZ - 0.5]], w); return [[x, z < HZ - 0.95 ? PY : 0, z], {face: 'smirk', bag: true, ...stride(T), lean: 2, tilt: 3}]; }
+  if (T < 31.55) { const j = Math.sin(T * 17) * 0.008, k = Math.sin(T * 13 + 1) * 0.008, up = ramp(T, 26.0, 26.5); return [[0.03, 0, HZ - 0.5], {face: 'smirk', bag: true, bob: 0, lean: 3, tilt: 2 * Math.sin(T * 1.6), reach: [0.09 + j, lerp(0.6, 0.78, up), HZ - 0.36 + k], reachL: [-0.03 + k, lerp(0.6, 0.78, up), HZ - 0.36 + j], blink: blinkAt(T, 0.4, 2.6)}]; }
+  return [[0.03, 0, HZ - 0.5], {face: 'happy', bag: true, bob: 0, lean: 2, tilt: 4, blink: blinkAt(T, 0.3, 2.4)}];
+}
 function dimasOffice(T) {
   const seat = SEAT.dimas;
-  if (T < 26.0) return [seat, {...typing('dimas', T, 0.3), face: 'smirk', tilt: 3 * Math.sin(T * 1.1)}];
+  if (T < 36.6) return [seat, {...typing('dimas', T, 0.3), face: 'smirk', tilt: 3 * Math.sin(T * 1.1)}];
   if (T < 31.6) { const j = Math.sin(T * 17) * 0.01, k = Math.sin(T * 13 + 1) * 0.01; return [seat, {face: 'smirk', bob: 85, lean: 2, tilt: 3, reach: [PH2[0] + 0.03 + j, PH2[1] + 0.02, PH2[2] + 0.04 + k], reachL: [PH2[0] - 0.03 + k, PH2[1] + 0.02, PH2[2] + 0.04 + j], blink: blinkAt(T, 0.4, 2.6)}]; }
   if (T < 36.6) return [seat, {face: 'smirk', bob: 85, lean: 1 + 2 * ramp(T, 33.4, 34.2), tilt: 3 + 2 * Math.sin(T * 2), blink: blinkAt(T, 0.7, 2.4)}];
   if (T < 39.0) return [seat, {face: 'smirk', bob: 85, lean: 1, tilt: 2, blink: blinkAt(T, 0.2, 2.4)}];
@@ -664,18 +716,29 @@ const CWB = {
 // ---------- the world: lights, props, clock — all functions of T ----------
 function world(T) {
   ghostProps();
-  const inOffice = T >= CUT1 && T < CUT2, t = T;
+  const inOffice = T >= CUT3 && T < CUT2, inHouse = T >= CUT1 && T < CUT3, t = T;
   const buz = buzz(T), phonePos = new THREE.Vector3();
   // phones
   drawPhone(bedPhone, bedPhoneState(T)); drawPhone(offPhone, offPhoneState(T));
   const held = T >= 18.3 && T < 20.4, pk = ramp(T, 18.0, 18.7) * (1 - ramp(T, 19.88, 20.5));
   const jit = buz * (0.0022 * Math.sin(T * 95) + 0.0015 * Math.sin(T * 61));
   if (T >= 17.6 && T < 20.8) {
-    const a = mix(PHN, [0.36, 1.1, BZ - 2.06], pk); bedPhone.g.position.set(a[0], a[1], a[2]); bedPhone.g.rotation.set(pk * Math.PI / 2, lerp(0.12, Math.PI, pk), 0);
+    const a = mix(PHN, [0.6, 0.64, BZ - 1.98], pk); bedPhone.g.position.set(a[0], a[1], a[2]); bedPhone.g.rotation.set(pk * Math.PI / 2, lerp(0.12, Math.PI, pk), 0);
   } else { bedPhone.g.position.set(PHN[0] + jit * 2, PHN[1], PHN[2] + jit); bedPhone.g.rotation.set(0, 0.12 + buz * 0.02 * Math.sin(T * 70), 0); if (T >= 20.8 && T < CUT1) bedPhone.g.rotation.x = Math.PI; }
   if (T >= 20.8 && T < CUT1) bedPhone.g.position.y = PHN[1] + 0.003;
   bedPhone.g.getWorldPosition(phonePos);
   const scrOn = (bedPhone.key.includes('"mode":"off"')) ? 0 : 1;
+  offPh.visible = inHouse && T >= 26.0;
+  if (offPh.visible) { const j = Math.sin(T * 17) * 0.004; offPh.position.set(0.03, 0.78 + j, HZ - 0.34); offPh.rotation.set(Math.PI / 2, 0, 0); }
+  if (inHouse) {
+    sun.target.position.set(0, 0, HZ - 2); sun.position.set(3.5, 5.2, HZ + 8); sun.intensity = 2.3; sun.color.set('#ffe9c4'); moon.intensity = 0; moonB.intensity = 0; phoneLight.intensity = 0; clockLight.intensity = 0; bedBeam.material.opacity = 0; moonDust.material.opacity = 0;
+    hemi.intensity = 1.0; hemi.color.set('#dcecff'); hemi.groundColor.set('#8aa870'); scene.fog.color.set('#d6e6f2'); scene.fog.density = 0.006; L.renderer.toneMappingExposure = 1.0;
+    ROWS.forEach((z, i) => { rowMat[i].color.setScalar(0.04); rowLight[i].intensity = 0; }); lampLight.intensity = 0; screenGlow.intensity = 0; doorGlow.intensity = 0; beams.forEach(m => { m.material.opacity = 0; });
+    ALL.forEach(p => { p.userData.lit.emissiveIntensity = 0.3; });
+    doorPivot.rotation.y = -1.45 * (ramp(T, 23.75, 24.2) * (1 - ramp(T, 25.2, 25.8))); catTail.rotation.z = 0.5 * Math.sin(T * 2.4); cat.rotation.y = 0.3 + 0.15 * Math.sin(T * 0.7);
+    leaves.position.set(Math.sin(T * 0.4) * 0.5, ((T * 0.08) % 0.6) * -1 + 0.3, Math.cos(T * 0.3) * 0.3); notice.visible = false; tape.visible = false; angerSteam.material.opacity = 0; return;
+  }
+  sun.target.position.set(0, 0, -3);
   if (!inOffice) {
     sun.intensity = 0; moon.intensity = 0; hemi.intensity = 0.5; hemi.color.set('#8fa3e8'); hemi.groundColor.set('#232a44'); moonB.intensity = 1.9;
     scene.fog.color.set('#0b1124'); scene.fog.density = 0.018; L.renderer.toneMappingExposure = 1.35;
@@ -736,15 +799,17 @@ const W_A = [
   {t: 21.5, p: [0.4, 1.2, BZ - 0.3],    l: [0.3, 0.9, BZ - 2.4]},
   {t: 23.6, p: [0.2, 1.35, BZ + 0.5],   l: [0.2, 0.8, BZ - 2.4]},
 ];
+const W_H = [
+  {t: 23.6, p: [1.7, 1.25, HZ + 3.4],  l: [-0.3, 1.5, HZ - 3.0]},          // the house in the morning sun
+  {t: 25.0, p: [1.3, 1.3, HZ + 2.7],   l: [-0.4, 1.2, HZ - 2.0]},          // follows Dimas out of the door
+  {t: 26.3, p: [0.5, 1.35, HZ + 2.0],  l: [0.0, 1.2, HZ - 0.5]},
+  {t: 28.0, p: [0.12, 0.9, HZ + 0.3],  l: [0.03, 0.8, HZ - 0.38]},         // macro: the reply on the phone
+  {t: 29.5, p: [0.1, 0.87, HZ + 0.1],  l: [0.03, 0.8, HZ - 0.38]},
+  {t: 31.4, p: [0.1, 0.87, HZ + 0.1],  l: [0.03, 0.8, HZ - 0.38]},
+  {t: 32.2, p: [0.3, 1.3, HZ + 1.8],   l: [0.0, 1.2, HZ - 0.5]},
+];
 const W_B = [
-  {t: 23.6, p: [-1.55, 1.95, -1.0],  l: [-2.95, 2.3, -2.0]},               // the wall clock: 08:00
-  {t: 24.5, p: [-1.6, 2.0, -1.1],    l: [-2.95, 2.3, -2.0]},
-  {t: 25.9, p: [-1.55, 1.95, -1.05], l: [-2.95, 2.28, -2.0]},
-  {t: 26.6, p: [-0.5, 1.2, -1.6],    l: [-0.2, 0.85, -2.95]},
-  {t: 27.6, p: [-0.22, 0.98, -2.28],  l: [-0.25, 0.76, -2.9]},              // macro: the phone, the reply
-  {t: 29.5, p: [-0.2, 0.96, -2.3],   l: [-0.25, 0.76, -2.9]},
-  {t: 31.4, p: [-0.2, 0.96, -2.3],   l: [-0.25, 0.76, -2.9]},
-  {t: 32.1, p: [0.0, 1.7, -2.9],     l: [0.1, 1.15, -8.5]},                // far: Pak Bos turns red
+  {t: 32.2, p: [0.0, 1.7, -2.9],     l: [0.1, 1.15, -8.5]},                // far: Pak Bos turns red
   {t: 33.2, p: [0.05, 1.65, -2.95],  l: [0.1, 1.15, -8.4]},
   {t: 34.0, p: [-0.15, 1.45, -1.5],  l: [-0.25, 1.15, -4.5]},              // backs away as he storms over
   {t: 35.0, p: [-0.4, 1.14, -0.2],   l: [-0.6, 1.1, -1.7]},
@@ -783,9 +848,14 @@ function takeA(T) {
   camTake(W_A, T, (T < 4.3 || (T > 11 && T < 17)) ? 0.5 : 1, [[11.4, 0.006, 0.8], [0.15, 0.005, 0.6]]);
   crowd(T, {dimas: dimasBed(T), rani: [GONE, {}], budi: [GONE, {}], wulan: [GONE, {}], bos: [GONE, {}]});
 }
+function takeH(T) {
+  hideProps();
+  camTake(W_H, T, (T < 26 || T > 27) ? 0.5 : 1, []);
+  crowd(T, {dimas: dimasHouse(T), rani: [GONE, {}], budi: [GONE, {}], wulan: [GONE, {}], bos: [GONE, {}]});
+}
 function takeB(T) {
   hideProps();
-  camTake(W_B, T, (T < 26 || (T > 27 && T < 31.6)) ? 0.5 : 1, [[32.38, 0.012, 0.5], [34.92, 0.02, 0.5], [47.34, 0.008, 0.6], [50.1, 0.012, 0.5]]);
+  camTake(W_B, T, 1, [[32.38, 0.012, 0.5], [34.92, 0.02, 0.5], [47.34, 0.008, 0.6], [50.1, 0.012, 0.5]]);
   crowd(T, {dimas: dimasOffice(T), bos: bosOffice(T), rani: coworkerB('rani', T, CWB.rani), budi: coworkerB('budi', T, CWB.budi), wulan: coworkerB('wulan', T, CWB.wulan)});
 }
 function takeC(T) {
@@ -798,7 +868,8 @@ L.play({
   seconds: DUR, fade: 0.0, captions: CAPS, world,
   shots: [
     {from: 0, to: CUT1, fade: 0.0, zoom: {start: 0.95, creep: 0, punches: [...punch(4.3, 0.06, 0.2, 0.7), ...punch(11.4, 0.08, 0.1, 0.5), ...punch(17.82, 0.07, 0.15, 0.6), ...punch(22.4, 0.05, 0.4, 0.8)]}, focusOn: () => curLook, camera: (t, k) => takeA(t)},
-    {from: CUT1, to: CUT2, fade: 0.0, zoom: {start: 0.9, creep: 0, punches: [...punch(32.38, 0.1, 0.15, 0.6), ...punch(34.92, 0.16, 0.08, 0.5), ...punch(39.04, 0.05, 0.2, 0.6), ...punch(47.34, -0.06, 0.3, 1.0), ...punch(50.1, 0.12, 0.1, 0.5), ...punch(54.9, 0.05, 0.3, 0.8), ...punch(62.78, 0.06, 0.2, 0.8)]}, focusOn: () => curLook, camera: (t, k) => takeB(t)},
+    {from: CUT1, to: CUT3, fade: 0.0, zoom: {start: 0.95, creep: 0.03, punches: [...punch(24.15, 0.04, 0.2, 0.6), ...punch(28.18, 0.05, 0.15, 0.5)]}, focusOn: () => curLook, camera: (t, k) => takeH(t)},
+    {from: CUT3, to: CUT2, fade: 0.0, zoom: {start: 0.9, creep: 0, punches: [...punch(32.38, 0.1, 0.15, 0.6), ...punch(34.92, 0.16, 0.08, 0.5), ...punch(39.04, 0.05, 0.2, 0.6), ...punch(47.34, -0.06, 0.3, 1.0), ...punch(50.1, 0.12, 0.1, 0.5), ...punch(54.9, 0.05, 0.3, 0.8), ...punch(62.78, 0.06, 0.2, 0.8)]}, focusOn: () => curLook, camera: (t, k) => takeB(t)},
     {from: CUT2, to: DUR, fade: 0.0, zoom: {start: 0.95, creep: 0.05, punches: [...punch(69.86, 0.05, 0.1, 0.4)]}, focusOn: () => curLook, camera: (t, k) => takeC(t)},
   ],
 });
