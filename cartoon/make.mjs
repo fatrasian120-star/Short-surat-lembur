@@ -136,6 +136,7 @@ if (outFile.endsWith('.mp4')) {
   const dir = outFile.replace(/\.mp4$/, '') + '-frames';
   await rm(dir, {recursive: true, force: true}); await mkdir(dir, {recursive: true});
   const rg = rest.includes('--range') ? rest[rest.indexOf('--range') + 1].split(',').map(Number) : [0, frames];   // chunk for parallel render: frames a..b-1
+  for (let w = 0; w < 3; w++) { await shot(Math.max(0, rg[0] - 1)); await new Promise(r => setTimeout(r, 300)); }   // warm-up: the first draws of a cold browser can come out black
   for (let f = rg[0]; f < Math.min(rg[1], frames); f++) await writeFile(path.join(dir, String(f - rg[0]).padStart(4, '0') + '.png'), await grab(f));
   const took = (Date.now() - t0) / 1000;
   const done = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', path.join(dir, '%04d.png'), '-c:v', 'libx264', '-crf', '16',
