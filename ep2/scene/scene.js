@@ -658,7 +658,7 @@ function dimasBed(T) {
   const breathe = Math.sin(T * 1.7) * 3 * (1 - sit);
   const phoneHeld = T >= 18.3 && T < 20.1, pk = ramp(T, 18.0, 18.7) * (1 - ramp(T, 19.88, 20.5));
   let reach;
-  if (T >= 17.6 && T < 20.8) { const toPhone = [PHN[0] - 0.02, PHN[1] + 0.03, PHN[2]], toFace = [0.62, 0.66, BZ - 2.0]; reach = mix(toPhone, toFace, pk); }
+  if (T >= 17.6 && T < 20.8) { const toPhone = [PHN[0] - 0.02, PHN[1] + 0.03, PHN[2]], toFace = [0.6, 0.6, BZ - 2.0]; reach = mix(toPhone, toFace, pk); }
   const pose = {...bedLook, face: awake > 0.5 ? 'tired' : 'tired', blink: awake < 0.5 || (T > 22.0) || ((T + 0.4) % 3.4) < 0.1, bob: 85 + breathe, lean: -3 * (1 - sit), tilt: lerp(12, 3, sit) + (awake < 0.5 ? 1.5 * Math.sin(T * 0.9) : 0), reach};
   return [[x, y, z], pose];
 }
@@ -723,7 +723,7 @@ function world(T) {
   const held = T >= 18.3 && T < 20.4, pk = ramp(T, 18.0, 18.7) * (1 - ramp(T, 19.88, 20.5));
   const jit = buz * (0.0022 * Math.sin(T * 95) + 0.0015 * Math.sin(T * 61));
   if (T >= 17.6 && T < 20.8) {
-    const a = mix(PHN, [0.6, 0.64, BZ - 1.98], pk); bedPhone.g.position.set(a[0], a[1], a[2]); bedPhone.g.rotation.set(pk * Math.PI / 2, lerp(0.12, Math.PI, pk), 0);
+    const a = mix(PHN, [0.58, 0.58, BZ - 1.98], pk); bedPhone.g.position.set(a[0], a[1], a[2]); bedPhone.g.rotation.set(pk * Math.PI / 2, lerp(0.12, Math.PI, pk), 0);
   } else { bedPhone.g.position.set(PHN[0] + jit * 2, PHN[1], PHN[2] + jit); bedPhone.g.rotation.set(0, 0.12 + buz * 0.02 * Math.sin(T * 70), 0); if (T >= 20.8 && T < CUT1) bedPhone.g.rotation.x = Math.PI; }
   if (T >= 20.8 && T < CUT1) bedPhone.g.position.y = PHN[1] + 0.003;
   bedPhone.g.getWorldPosition(phonePos);
