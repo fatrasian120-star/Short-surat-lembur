@@ -1,0 +1,49 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Default,Fira Sans Black,74,&H0000E6FF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,7,2,2,70,70,430,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.02,0:00:01.41,Default,,0,0,0,,{\k17}Pak {\k35}Harto {\k35}sudah {\k17}dua {\k35}puluh
+Dialogue: 0,0:00:01.41,0:00:03.67,Default,,0,0,0,,{\k35}tahun {\k35}jadi {\k35}tukang {\k35}ojek {\k17}di {\k35}kampung.
+Dialogue: 0,0:00:04.18,0:00:05.43,Default,,0,0,0,,{\k45}Suatu {\k45}pagi,
+Dialogue: 0,0:00:05.62,0:00:07.61,Default,,0,0,0,,{\k14}ia {\k57}menemukan {\k28}dompet {\k43}cokelat {\k57}tergeletak
+Dialogue: 0,0:00:07.61,0:00:08.95,Default,,0,0,0,,{\k14}di {\k28}pinggir {\k28}jalan {\k28}tanah.
+Dialogue: 0,0:00:09.66,0:00:10.71,Default,,0,0,0,,{\k14}Ia {\k56}membukanya.
+Dialogue: 0,0:00:11.12,0:00:13.49,Default,,0,0,0,,{\k61}Isinya {\k20}uang {\k40}lima {\k40}juta {\k40}rupiah,
+Dialogue: 0,0:00:13.70,0:00:15.15,Default,,0,0,0,,{\k28}dan {\k55}sebuah {\k28}KTP.
+Dialogue: 0,0:00:15.86,0:00:17.90,Default,,0,0,0,,{\k16}Uang {\k47}segitu {\k31}bisa {\k63}melunasi {\k47}cicilan
+Dialogue: 0,0:00:17.90,0:00:19.97,Default,,0,0,0,,{\k47}motornya {\k16}yang {\k47}menunggak {\k31}tiga {\k31}bulan.
+Dialogue: 0,0:00:20.80,0:00:21.91,Default,,0,0,0,,{\k38}Tangannya {\k38}gemetar.
+Dialogue: 0,0:00:22.46,0:00:24.57,Default,,0,0,0,,{\k15}Ia {\k44}menatap {\k15}uang {\k29}itu {\k29}lama {\k44}sekali.
+Dialogue: 0,0:00:25.26,0:00:25.77,Default,,0,0,0,,{\k16}Lalu
+Dialogue: 0,0:00:26.10,0:00:27.55,Default,,0,0,0,,{\k16}ia {\k47}menutup {\k47}dompetnya.
+Dialogue: 0,0:00:28.38,0:00:29.55,Default,,0,0,0,,{\k23}Ini {\k23}bukan {\k35}punyaku.
+Dialogue: 0,0:00:30.28,0:00:31.89,Default,,0,0,0,,{\k47}Seharian {\k16}ia {\k63}berkeliling,
+Dialogue: 0,0:00:32.14,0:00:33.93,Default,,0,0,0,,{\k43}bertanya {\k29}dari {\k29}rumah {\k14}ke {\k29}rumah.
+Dialogue: 0,0:00:34.60,0:00:35.83,Default,,0,0,0,,{\k44}Peluhnya {\k44}menetes.
+Dialogue: 0,0:00:36.16,0:00:37.61,Default,,0,0,0,,{\k47}Bensinnya {\k31}hampir {\k31}habis.
+Dialogue: 0,0:00:38.28,0:00:39.27,Default,,0,0,0,,{\k32}Sore {\k32}hari,
+Dialogue: 0,0:00:39.50,0:00:41.71,Default,,0,0,0,,{\k15}ia {\k31}sampai {\k15}di {\k31}rumah {\k31}paling {\k31}ujung {\k31}kampung.
+Dialogue: 0,0:00:42.38,0:00:44.29,Default,,0,0,0,,{\k31}Seorang {\k31}bapak {\k16}tua {\k47}membuka {\k31}pintu.
+Dialogue: 0,0:00:44.80,0:00:46.35,Default,,0,0,0,,{\k36}Matanya {\k24}langsung {\k60}berkaca-kaca.
+Dialogue: 0,0:00:47.80,0:00:49.99,Default,,0,0,0,,{\k26}Itu {\k13}uang {\k26}untuk {\k53}operasi {\k26}istri {\k26}saya, {\k13}Pak.
+Dialogue: 0,0:00:50.42,0:00:52.21,Default,,0,0,0,,{\k24}Saya {\k24}sudah {\k36}mencari {\k12}ke {\k48}mana-mana.
+Dialogue: 0,0:00:53.16,0:00:54.49,Default,,0,0,0,,{\k16}Pak {\k33}Harto {\k49}tersenyum,
+Dialogue: 0,0:00:54.78,0:00:56.33,Default,,0,0,0,,{\k24}lalu {\k48}menyerahkan {\k24}dompet {\k24}itu.
+Dialogue: 0,0:00:57.16,0:00:58.91,Default,,0,0,0,,{\k25}Bapak {\k13}tua {\k25}itu {\k51}memeluknya {\k25}erat,
+Dialogue: 0,0:00:59.28,0:01:00.49,Default,,0,0,0,,{\k34}sambil {\k52}menangis.
+Dialogue: 0,0:01:01.28,0:01:02.61,Default,,0,0,0,,{\k49}Keesokan {\k49}harinya,
+Dialogue: 0,0:01:02.66,0:01:04.08,Default,,0,0,0,,{\k26}motor {\k13}Pak {\k26}Harto {\k26}sudah {\k52}dilunasi
+Dialogue: 0,0:01:04.08,0:01:05.47,Default,,0,0,0,,{\k26}oleh {\k26}warga {\k26}satu {\k26}kampung.
+Dialogue: 0,0:01:06.36,0:01:07.81,Default,,0,0,0,,{\k73}Kejujuran {\k37}itu
+Dialogue: 0,0:01:07.72,0:01:09.87,Default,,0,0,0,,{\k24}mungkin {\k24}tidak {\k24}langsung {\k36}dibalas {\k24}hari {\k24}itu {\k24}juga.
+Dialogue: 0,0:01:10.62,0:01:12.99,Default,,0,0,0,,{\k27}Tapi {\k13}ia {\k40}selalu {\k54}menemukan {\k40}jalannya {\k27}pulang.
+Dialogue: 0,0:01:13.76,0:01:15.46,Default,,0,0,0,,{\k31}Kalau {\k31}kamu {\k15}yang {\k62}menemukan {\k31}dompet
+Dialogue: 0,0:01:15.46,0:01:17.67,Default,,0,0,0,,{\k31}itu, {\k31}apa {\k15}yang {\k31}akan {\k31}kamu {\k46}lakukan?
