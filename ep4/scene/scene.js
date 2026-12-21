@@ -188,7 +188,7 @@ function pose(C, p) {
   C.lids.forEach(l => { l.scale.set(1, lerp(1.0, 0.05, clamp(o.lid)), 0.7); l.visible = o.lid < 0.97; });
   C.eyes.forEach(e => { e.position.x = o.eye[0] * 0.02; e.position.y = o.eye[1] * 0.015; });
   C.brows.forEach((b, i) => { const s = i ? 1 : -1; b.rotation.z = s * o.brow * 0.45 * -1 + 0; b.position.y = (0.105 + o.brow * 0.012 + (o.lid < 0.5 ? -0.015 : 0)) * C.hs; });
-  C.arc.scale.y = o.smile; C.gape.scale.set(1, 0.01 + o.open * 0.9, 0.5); C.gape.position.y = -0.01 - o.open * 0.02;
+  C.arc.scale.y = Math.abs(o.smile) < 0.03 ? 0.03 : o.smile; C.gape.scale.set(1, 0.01 + o.open * 0.9, 0.5); C.gape.position.y = -0.01 - o.open * 0.02;
   C.tears.forEach((t, i) => { t.visible = o.tears; if (o.tears) t.position.y = -0.03 - ((performance.now ? 0 : 0) + (C.tearT || 0) * 0.1 + i * 0.4) % 0.12; });
   g.updateMatrixWorld(true);
 }
