@@ -274,8 +274,8 @@ const wDan1 = mkWalk([[9.0, -26.5, -0.25], [14.4, -17.7, -0.55], [21.0, -17.7, -
 const wDanF = mkWalk([[24.7, -15.3, -1.3], [28.1, -15.3, -1.3]]);
 const wDanK = mkWalk([[28.1, KX - 1.0, -0.4], [28.5, KX - 1.0, -0.4], [29.6, KX + 0.3, -0.6]]);
 const wDanB = mkWalk([[29.65, BX - 0.3, -0.5], [30.3, BX - 0.3, -0.5], [31.2, BX + 0.5, -0.7]]);
-const wDanS = mkWalk([[31.4, -13.4, -0.55], [34.0, -9.1, -0.55], [37.4, -9.1, -0.55]]);
-const wDanY = mkWalk([[37.4, -13.7, BY - 0.9], [44.2, -13.7, BY - 0.9], [44.5, -13.0, BY - 0.1], [44.9, -14.0, BY + 0.95], ...Array.from({length: 6}, (_, i) => { const t = 44.9 + i * 0.1; return [t, cartPos(t)[0] + 0.15, BY + 0.95]; }), [45.4, -16.9, BY + 0.95]]);
+const wDanS = mkWalk([[31.4, -13.4, -1.0], [34.0, -9.2, -1.0], [37.4, -9.2, -1.0]]);
+const wDanY = mkWalk([[37.4, -14.9, BY - 1.3], [44.2, -14.9, BY - 1.3], [44.5, -13.0, BY - 0.1], [44.9, -14.0, BY + 0.95], ...Array.from({length: 6}, (_, i) => { const t = 44.9 + i * 0.1; return [t, cartPos(t)[0] + 0.15, BY + 0.95]; }), [45.4, -16.9, BY + 0.95]]);
 const wDan2 = mkWalk([...Array.from({length: 15}, (_, i) => { const t = 45.4 + i * 0.2; const c = cartPos(t); return [t, c[0] + 0.15, c[1] - 0.95]; }), [48.2, -14.1, -2.65], [50.8, -14.1, -2.65], [51.4, -14.0, -1.0], [52.2, -16.9, -0.55], [56.5, -16.9, -0.55], [57.2, -15.7, -0.5], [59.4, -15.7, -0.5], [60.4, -14.2, -2.65], [63.6, -14.2, -2.65]]);
 const wLasS = mkWalk([[31.4, -8.0, -1.75], [37.4, -8.0, -1.75]]);
 const wLasY = mkWalk([[37.4, -16.4, BY - 0.9], [45.4, -16.4, BY - 0.9]]);
@@ -395,22 +395,22 @@ function colPose(T, i) {
 // ===================== lighting per frame =====================
 const sun = new THREE.DirectionalLight('#fff0d0', 2.2); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, {left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 90}); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; sun.shadow.radius = 4; scene.add(sun, sun.target);
 scene.add(new THREE.HemisphereLight('#dcecff', '#8a7a5a', 0.15));
-const KEY = [[0, 0.3, '#ffb27a'], [8.5, 0.38, '#ffc890'], [10, 0.7, '#fff0d0'], [24, 0.85, '#fff2d8'], [24.7, 0.6, '#ffe7c4'], [45, 0.55, '#ffe0b0'], [48, 0.33, '#ffb36b'], [63.56, 0.22, '#ffa060']];
+const KEY = [[0, 0.32, '#ffb27a'], [63.56, 0.32, '#ffb27a']];
 const bump = (T, c, w) => Math.max(0, 1 - Math.abs(T - c) / w);
 function light(T) {
   let i = 0; while (i < KEY.length - 2 && T >= KEY[i + 1][0]) i++;
   const a = KEY[i], b = KEY[i + 1], k = clamp((T - a[0]) / (b[0] - a[0])); const el = lerp(a[1], b[1], k), col = new THREE.Color(a[2]).lerp(new THREE.Color(b[2]), k);
   const az = 0.9; sun.target.position.copy(curLook); sun.position.set(curLook.x + Math.cos(el) * 30 * Math.sin(az) + 14, curLook.y + Math.sin(el) * 34, curLook.z + Math.cos(el) * 30 * Math.cos(az) + 12);
-  sun.color.copy(col); sun.intensity = lerp(2.4, 1.9, clamp(1 - el)) * (T < 9.5 ? 0.45 : T >= 45.4 ? 0.7 : 1);
-  const gold = (T < 9.5 || T >= 45.4) ? 1 : 0, dip = 1 - 0.85 * Math.min(1, bump(T, 9.5, 1.0));
-  scene.background = gold ? hdriGold : hdriDay; scene.environment = gold ? envGold : envDay; scene.environmentIntensity = (gold ? (T < 9.5 ? 0.5 : 0.55) : 0.55) * Math.max(0.12, dip); scene.backgroundIntensity = (gold ? (T < 9.5 ? 0.55 : 0.9) : 1.0) * Math.max(0.12, dip);
+  sun.color.copy(col); sun.intensity = lerp(2.4, 1.9, clamp(1 - el)) * 0.45;
+  const gold = 1, dip = 1;
+  scene.background = gold ? hdriGold : hdriDay; scene.environment = gold ? envGold : envDay; scene.environmentIntensity = 0.5 * Math.max(0.12, dip); scene.backgroundIntensity = 0.55 * Math.max(0.12, dip);
   scene.backgroundRotation.y = scene.environmentRotation.y = gold ? 0.5 : 2.2; L.renderer.toneMappingExposure = gold ? 1.0 : 1.02;
   scene.fog.color.set(gold ? '#f0d5ad' : '#dcdccc');
 }
 function world(T) {
   light(T);
   const [cx, cz, cr, cv] = cartPos(T); cart.position.set(cx, 0, cz); cart.rotation.y = cr; cart.visible = !!cv;
-  const atG = cartAtG(T) && cv, lamp = cart.userData.lamp; lamp.intensity = (T < 9 ? 3.5 : T < 10.5 ? lerp(3.5, 0, at(T, 9, 10.5)) : T > 46 ? 1.6 : 0) * (0.92 + 0.08 * Math.sin(T * 23)); cart.userData.flame.visible = !!atG; cart.userData.flame.scale.set(1, 0.8 + 0.3 * Math.sin(T * 31), 1);
+  const atG = cartAtG(T) && cv, lamp = cart.userData.lamp; lamp.intensity = 3.5 * (0.92 + 0.08 * Math.sin(T * 23)); cart.userData.flame.visible = !!atG; cart.userData.flame.scale.set(1, 0.8 + 0.3 * Math.sin(T * 31), 1);
   steam.forEach((s, i) => { const u = ((T * 0.45 + s.userData.k) % 1), on = ((T < 20.9) || T >= 48.4) ? 1 : 0; s.position.set(cx + 0.47 + Math.sin(u * 6 + i) * 0.08, 1.2 + u * 1.0, cz); s.scale.setScalar(0.18 + u * 0.55); s.material.opacity = on * 0.4 * Math.sin(Math.PI * u); });
   lightK.intensity = inW(T, 28.1, 29.65) ? 5 : 0; lightB.intensity = inW(T, 29.65, 31.4) ? 5 : 0;
   motes.forEach(m => { const u = m.userData, t = T * 0.2 + u.s; m.position.set(u.x + Math.sin(t * 1.7) * 0.3, u.y + Math.sin(t) * 0.15, u.z + Math.cos(t * 1.3) * 0.2); });
@@ -431,7 +431,7 @@ const SEG = [
   [28.1, 29.65, [{t: 28.1, p: [KX + 1.2, 1.35, 2.9], l: [KX - 0.2, 1.1, -1.8]}, {t: 29.65, p: [KX + 0.8, 1.35, 2.6], l: [KX + 0.1, 1.1, -1.8]}]],
   [29.65, 31.4, [{t: 29.65, p: [BX - 0.9, 1.35, 2.9], l: [BX - 0.1, 1.1, -1.6]}, {t: 31.4, p: [BX - 0.2, 1.35, 2.7], l: [BX + 0.3, 1.1, -1.6]}]],
   [31.4, 37.4, [{t: 31.4, p: [-12.2, 1.4, 3.6], l: [-11.8, 1.2, -0.8]}, {t: 33.4, p: [-9.9, 1.4, 4.4], l: [-9.0, 1.1, -1.2]}, {t: 35.6, p: [-8.5, 0.95, 2.4], l: [-8.1, 0.75, -2.0]}, {t: 37.4, p: [-8.0, 1.2, 1.9], l: [-8.0, 1.15, -1.7]}]],
-  [37.4, 45.4, [{t: 37.4, p: [-15.8, 1.4, BY - 4.6], l: [-15.6, 1.1, BY]}, {t: 40.5, p: [-15.8, 1.3, BY - 3.2], l: [-16.2, 1.1, BY - 0.8]}, {t: 43.4, p: [-14.6, 1.3, BY - 3.0], l: [-14.4, 1.1, BY - 0.8]}, {t: 45.4, p: [-15.6, 1.4, BY - 3.8], l: [-16.4, 1.1, BY]}]],
+  [37.4, 45.4, [{t: 37.4, p: [-15.8, 1.4, BY - 5.6], l: [-15.6, 1.1, BY]}, {t: 40.5, p: [-15.8, 1.3, BY - 4.4], l: [-16.2, 1.1, BY - 0.8]}, {t: 43.4, p: [-14.6, 1.3, BY - 4.2], l: [-14.4, 1.1, BY - 0.8]}, {t: 45.4, p: [-15.6, 1.4, BY - 4.8], l: [-16.4, 1.1, BY]}]],
   [45.4, 99, [{t: 45.4, p: [-10.4, 1.5, 3.6], l: [-12.0, 1.1, -1.2]}, {t: 47.5, p: [-14.6, 1.5, 3.6], l: [-15.4, 1.2, -1.5]}, {t: 49.5, p: [-22.6, 1.5, 4.2], l: [-23.2, 1.2, -0.6]}, {t: 52.2, p: [-18.0, 1.6, 6.8], l: [-17.6, 1.2, -0.9]}, {t: 55.0, p: [-17.2, 1.5, 5.2], l: [-16.9, 1.25, -1.2]},
     {t: 57.5, p: [-18.2, 1.5, 5.8], l: [-18.6, 1.0, -0.7]}, {t: 60.2, p: [-16.0, 1.5, 4.4], l: [-15.2, 1.2, -1.8]}, {t: 63.56, p: [-11.0, 5.5, 10.5], l: [-15.5, 1.5, -2.0]}]],
 ];
@@ -448,5 +448,15 @@ function take(T) {
   camera.position.set(p[0] + s(0, 1.7), p[1] + s(1, 2.3), p[2] + s(2, 1.3)); camera.lookAt(...l); curLook = V(...l); camera.updateMatrixWorld(true);
   world(T);
   setP(LAS, T, lastriPose(T)); setP(DAN, T, daniPose(T)); setP(CU1, T, cust1Pose(T)); setP(NG1, T, null); setP(NG2, T, null); setP(CL1, T, colPose(T, 0)); setP(CL2, T, colPose(T, 1)); setP(CL3, T, colPose(T, 2));
+  // keep the characters centred in the 9:16 frame: pan (yaw only) toward the weighted centre of nearby visible characters
+  let sw = 0, sx = 0, sz = 0;
+  [LAS, DAN, CL1, CL2, CL3].forEach(P => { if (!P.g.visible) return; const d = Math.hypot(P.g.position.x - l[0], P.g.position.z - l[2]), w = clamp((7 - d) / 3); sw += w; sx += w * P.g.position.x; sz += w * P.g.position.z; });
+  if (sw > 0.01) { const k = clamp(sw), nl = [lerp(l[0], sx / sw, k), l[1], lerp(l[2], sz / sw, k)]; camera.lookAt(...nl); curLook = V(...nl); camera.updateMatrixWorld(true);
+    // dolly back along the view axis until every nearby character sits inside the central ~60% of the width
+    let mx = 0; const tp = V(0, 0, 0);
+    [LAS, DAN, CL1, CL2, CL3].forEach(P => { if (!P.g.visible) return; const d = Math.hypot(P.g.position.x - l[0], P.g.position.z - l[2]); if (d > 5) return; tp.set(P.g.position.x, 1.0, P.g.position.z).project(camera); if (tp.z < 1) mx = Math.max(mx, Math.abs(tp.x)); });
+    if (mx > 0.6) { const f = Math.min(2.4, mx / 0.6), cp = camera.position, tv = V(...nl); cp.set(tv.x + (cp.x - tv.x) * f, tv.y + (cp.y - tv.y) * f, tv.z + (cp.z - tv.z) * f); camera.lookAt(tv); camera.updateMatrixWorld(true); }
+  }
+  { const c = camera.position, d = curLook.clone().sub(c), L2 = d.x * d.x + d.z * d.z; (window.__palms || []).forEach(p => { const wp = p.getWorldPosition(V(0, 0, 0)); let u = L2 > 0 ? ((wp.x - c.x) * d.x + (wp.z - c.z) * d.z) / L2 : 0; u = clamp(u, 0, 1.3); const dx = c.x + d.x * u - wp.x, dz = c.z + d.z * u - wp.z; p.visible = !(u > 0 && Math.hypot(dx, dz) < 1.4 && u < 1.0); }); }
 }
 L.play({seconds: DUR, fade: 0.0, captions: [], world: () => {}, shots: [{from: 0, to: DUR, fade: 0.0, zoom: {start: 0.97, creep: 0.03, punches: []}, focusOn: () => curLook, camera: (t, k) => take(t)}]});
