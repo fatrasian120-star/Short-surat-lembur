@@ -1,0 +1,49 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Default,Fira Sans Black,74,&H0000E6FF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,7,2,2,70,70,430,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.00,0:00:01.30,Default,,0,0,0,,{\k14}Bu {\k29}Lastri {\k29}sudah {\k29}tiga {\k29}puluh
+Dialogue: 0,0:00:01.30,0:00:02.74,Default,,0,0,0,,{\k29}tahun {\k43}berjualan {\k29}nasi {\k29}uduk {\k14}di
+Dialogue: 0,0:00:02.74,0:00:03.95,Default,,0,0,0,,{\k29}pinggir {\k29}jalan {\k29}kampung.
+Dialogue: 0,0:00:04.22,0:00:05.37,Default,,0,0,0,,{\k40}Setiap {\k40}subuh,
+Dialogue: 0,0:00:05.20,0:00:06.79,Default,,0,0,0,,{\k14}ia {\k28}sudah {\k55}menyalakan {\k28}kompor,
+Dialogue: 0,0:00:06.78,0:00:08.79,Default,,0,0,0,,{\k45}sebelum {\k30}ayam {\k45}pertama {\k45}berkokok.
+Dialogue: 0,0:00:09.34,0:00:10.27,Default,,0,0,0,,{\k29}Suatu {\k29}hari,
+Dialogue: 0,0:00:10.14,0:00:11.63,Default,,0,0,0,,{\k68}anaknya, {\k46}Dani,
+Dialogue: 0,0:00:11.52,0:00:12.77,Default,,0,0,0,,{\k25}pulang {\k25}dari {\k25}kota {\k25}dengan {\k25}baju
+Dialogue: 0,0:00:12.77,0:00:14.25,Default,,0,0,0,,{\k25}rapi {\k13}dan {\k38}sepatu {\k38}mengkilap.
+Dialogue: 0,0:00:14.58,0:00:15.41,Default,,0,0,0,,{\k12}Ia {\k36}berbisik,
+Dialogue: 0,0:00:15.78,0:00:16.29,Default,,0,0,0,,{\k16}Bu,
+Dialogue: 0,0:00:16.48,0:00:18.59,Default,,0,0,0,,{\k27}tolong {\k27}jangan {\k27}jualan {\k14}di {\k27}depan {\k27}rumah {\k27}lagi...
+Dialogue: 0,0:00:18.80,0:00:20.37,Default,,0,0,0,,{\k49}teman-teman {\k37}kantorku {\k12}mau {\k24}datang.
+Dialogue: 0,0:00:20.88,0:00:22.05,Default,,0,0,0,,{\k16}Bu {\k33}Lastri {\k33}terdiam.
+Dialogue: 0,0:00:22.36,0:00:24.19,Default,,0,0,0,,{\k40}Tangannya {\k40}berhenti {\k40}mengaduk {\k27}nasi.
+Dialogue: 0,0:00:24.78,0:00:26.47,Default,,0,0,0,,{\k36}Keesokan {\k36}paginya, {\k48}gerobaknya {\k24}sudah {\k24}tidak
+Dialogue: 0,0:00:26.47,0:00:27.79,Default,,0,0,0,,{\k24}ada {\k12}di {\k24}tempat {\k36}biasanya.
+Dialogue: 0,0:00:28.18,0:00:29.55,Default,,0,0,0,,{\k23}Dani {\k45}berkeliling {\k34}mencari,
+Dialogue: 0,0:00:29.72,0:00:31.31,Default,,0,0,0,,{\k41}bertanya {\k14}ke {\k28}para {\k41}tetangga.
+Dialogue: 0,0:00:31.66,0:00:34.35,Default,,0,0,0,,{\k44}Ternyata, {\k44}ibunya {\k29}duduk {\k44}sendirian {\k15}di {\k29}warung {\k29}kosong,
+Dialogue: 0,0:00:34.40,0:00:36.93,Default,,0,0,0,,{\k54}memandangi {\k54}kursi-kursi {\k14}yang {\k27}tidak {\k27}lagi {\k41}terisi.
+Dialogue: 0,0:00:37.64,0:00:38.45,Default,,0,0,0,,{\k46}Dulu,
+Dialogue: 0,0:00:38.50,0:00:41.03,Default,,0,0,0,,{\k26}dari {\k26}nasi {\k26}uduk {\k38}inilah {\k26}Ibu {\k77}menyekolahkanmu,
+Dialogue: 0,0:00:41.66,0:00:42.59,Default,,0,0,0,,{\k58}Nak.
+Dialogue: 0,0:00:42.88,0:00:44.05,Default,,0,0,0,,{\k15}Dani {\k22}menunduk. {\k7}Air {\k22}matanya {\k15}jatuh.
+Dialogue: 0,0:00:44.44,0:00:45.75,Default,,0,0,0,,{\k32}Sore {\k32}itu {\k32}juga,
+Dialogue: 0,0:00:45.86,0:00:47.49,Default,,0,0,0,,{\k13}ia {\k38}mengangkat {\k38}gerobak {\k38}ibunya {\k38}kembali
+Dialogue: 0,0:00:47.49,0:00:48.47,Default,,0,0,0,,{\k13}ke {\k25}depan {\k25}rumah.
+Dialogue: 0,0:00:48.82,0:00:50.59,Default,,0,0,0,,{\k13}Dan {\k13}saat {\k52}teman-teman {\k39}kantornya {\k26}datang,
+Dialogue: 0,0:00:50.50,0:00:51.99,Default,,0,0,0,,{\k14}ia {\k43}berdiri {\k29}paling {\k29}depan,
+Dialogue: 0,0:00:52.38,0:00:53.63,Default,,0,0,0,,{\k30}Ini {\k30}ibu {\k30}saya.
+Dialogue: 0,0:00:53.76,0:00:56.03,Default,,0,0,0,,{\k30}Nasi {\k44}uduknya {\k15}yang {\k30}paling {\k30}enak {\k44}sedunia.
+Dialogue: 0,0:00:56.80,0:00:58.02,Default,,0,0,0,,{\k22}Tidak {\k22}ada {\k11}yang {\k22}lebih {\k44}memalukan
+Dialogue: 0,0:00:58.02,0:01:00.15,Default,,0,0,0,,{\k44}daripada {\k22}malu {\k22}pada {\k22}orang {\k11}yang {\k56}membesarkanmu.
+Dialogue: 0,0:01:00.54,0:01:01.75,Default,,0,0,0,,{\k21}Kalau {\k21}kamu {\k21}jadi {\k21}Dani,
+Dialogue: 0,0:01:01.88,0:01:03.85,Default,,0,0,0,,{\k22}apa {\k11}yang {\k22}akan {\k22}kamu {\k32}katakan {\k22}pada {\k32}ibumu?
